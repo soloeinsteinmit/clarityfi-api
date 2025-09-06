@@ -141,3 +141,177 @@ export async function getAccountById(accountId: string) {
     data: account,
   };
 }
+
+/**
+ * Update specific account name.
+ * @returns An accounts object
+ */
+export async function updateAccountNameById(
+  accountId: string,
+  accountName: string
+) {
+  const account = await prisma.account.update({
+    where: {
+      id: accountId,
+    },
+    data: {
+      name: accountName,
+    },
+    select: {
+      id: true,
+      userId: true,
+      name: true,
+      type: true,
+      currency: true,
+      current_balance: true,
+      isActive: true,
+      isDeleted: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  if (!account) {
+    return {
+      success: false,
+      message: "Error updating account name",
+      data: null,
+    };
+  }
+
+  return {
+    success: true,
+    message: "Account name updated",
+    data: account,
+  };
+}
+
+/**
+ * Tempt delete account
+ * @param accountId - the account's ID
+ * @returns true for account deleted
+ */
+export async function tempDeleteAccount(accountId: string) {
+  // TODO: LOGIC FOR BACKING UP USERS AFTER DELETE DATA
+  await prisma.account.update({
+    where: {
+      id: accountId,
+    },
+    data: {
+      isActive: false,
+      isDeleted: true,
+    },
+  });
+
+  // TODO: RETURN THIS FOR NOW
+  return {
+    success: true,
+    message: "Account has been deleted",
+    data: {},
+  };
+}
+/**
+ * Delete account
+ * @param accountId - the account's ID
+ * @returns true for account deleted
+ */
+export async function deleteAccount(accountId: string) {
+  // TODO: LOGIC FOR BACKING UP USERS AFTER DELETE DATA
+  await prisma.account.delete({
+    where: {
+      id: accountId,
+    },
+  });
+
+  // TODO: RETURN THIS FOR NOW
+  return {
+    success: true,
+    message: "Account has been deleted",
+    data: {},
+  };
+}
+/**
+ * Filter active account
+ * @param userId - the user's ID
+ * @returns an object of all active accounts
+ */
+export async function filterActiveAccount(
+  userId: string,
+  isActive: boolean = true
+) {
+  const activeAccounts = await prisma.account.findMany({
+    where: {
+      id: userId,
+      isActive: isActive,
+    },
+    select: {
+      id: true,
+      userId: true,
+      name: true,
+      type: true,
+      currency: true,
+      current_balance: true,
+      isActive: true,
+      isDeleted: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  if (!activeAccounts) {
+    return {
+      success: false,
+      message: "No active account found",
+      data: null,
+    };
+  }
+
+  return {
+    success: false,
+    message: "All active account",
+    data: activeAccounts,
+  };
+}
+
+/**
+ * Filter active account
+ * @param userId - the user's ID
+ * @returns an object of all active accounts
+ */
+export async function filterDelectedAccount(
+  userId: string,
+  isDeleted: boolean = true
+) {
+  const deletedAccounts = await prisma.account.findMany({
+    where: {
+      id: userId,
+      isDeleted: isDeleted,
+    },
+    select: {
+      id: true,
+      userId: true,
+      name: true,
+      type: true,
+      currency: true,
+      current_balance: true,
+      isActive: true,
+      isDeleted: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  if (!deletedAccounts) {
+    return {
+      success: false,
+      message: "No deleted account found",
+      data: null,
+    };
+  }
+
+  return {
+    success: false,
+    message: "All deleted account",
+    data: deletedAccounts,
+  };
+}

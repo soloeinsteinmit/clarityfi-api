@@ -21,6 +21,7 @@
 - `GET    /api/users/:userId/accounts` → Get all accounts for a user
 - `GET    /api/accounts/:accountId` → Get specific account
 - `PATCH    /api/accounts/:accountId` → Update account
+- `PATCH /api/accounts/:accountId/temp_delete` → Temporary delete account
 - `DELETE /api/accounts/:accountId` → Delete account
 - `GET    /api/users/:userId/accounts?isActive=true` → Filter by active
 - `GET    /api/users/:userId/accounts?isDeleted=true` → Filter by deleted

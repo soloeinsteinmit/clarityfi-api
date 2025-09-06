@@ -114,7 +114,7 @@ export type UpdateUserInput = z.infer<typeof updateUserSchema>;
 export async function updateUserById(userId: string, data: UpdateUserInput) {
   const parsed = updateUserSchema.safeParse(data);
   if (!parsed.success) {
-    return new Error(JSON.stringify(parsed.error.format()));
+    return new Error(JSON.stringify(parsed.error));
   }
 
   const updateData = { ...parsed.data };
@@ -148,7 +148,7 @@ export async function updateUserById(userId: string, data: UpdateUserInput) {
 
   return {
     success: true,
-    message: "Account creation was successful",
+    message: "Account was updated successful",
     data: updatedUser,
   };
 }
@@ -167,7 +167,11 @@ export async function deleteUser(userId: string) {
   });
 
   // TODO: RETURN THIS FOR NOW
-  return { success: true, message: "Account has been deleted", data: {} };
+  return {
+    success: true,
+    message: "Account has been deleted",
+    data: {},
+  };
 }
 
 /**
